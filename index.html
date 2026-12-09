@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saidul Islam — Backend Software Engineer</title>
+  <meta name="description" content="Saidul Islam is a Backend Software Engineer in Bengaluru with nearly 5 years of experience building high-throughput Java, Spring Boot, and SQL systems." />
+  <meta name="author" content="Saidul Islam" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0a0a0b" id="meta-theme-color" />
+  <link rel="canonical" href="https://saidul.tech/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://saidul.tech/" />
+  <meta property="og:site_name" content="saidul.tech" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:title" content="Saidul Islam — Backend Software Engineer" />
+  <meta property="og:description" content="Backend engineer with nearly 5 years of experience building high-throughput data collection, distribution, and API systems in Java and Spring Boot." />
+
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Saidul Islam — Backend Software Engineer" />
+  <meta name="twitter:description" content="Backend engineer with nearly 5 years of experience building high-throughput data collection, distribution, and API systems in Java and Spring Boot." />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0b' stroke='%23222226' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2310b981' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16.5 21h6.5' fill='none' stroke='%23ededef' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Typography: Inter & JetBrains Mono with system fallbacks -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Prevent theme flash on load -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#fafafa' : '#0a0a0b');
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand mono" aria-label="saidul.tech home">
+        <span class="brand-dot" aria-hidden="true"></span>saidul.tech
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <button
+          type="button"
+          id="theme-toggle"
+          class="theme-toggle"
+          aria-label="Switch to light mode"
+          aria-pressed="false"
+          title="Toggle color theme"
+        >
+          <!-- Sun icon (shown in dark mode to switch to light) -->
+          <svg class="icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <!-- Moon icon (shown in light mode to switch to dark) -->
+          <svg class="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-name">
+      <p class="hero-role mono">Backend Software Engineer · Bengaluru, India</p>
+      <h1 id="hero-name" class="hero-title">Saidul Islam</h1>
+      <p class="hero-summary">
+        Backend engineer with nearly 5 years of experience building high-throughput data collection,
+        distribution, and API systems in Java and Spring Boot. Focused on clean architecture,
+        low-latency services, and lightweight open-source tools.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#projects" class="btn btn-primary">
+          View Projects
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"></path>
+          </svg>
+        </a>
+        <a href="https://github.com/saidul00" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"></path>
+          </svg>
+          GitHub
+        </a>
+        <a href="https://linkedin.com/in/saidul0" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z"></path>
+          </svg>
+          LinkedIn
+        </a>
+      </div>
+    </section>
+
+    <!-- Featured Projects Section -->
+    <section id="projects" class="section" aria-labelledby="projects-heading">
+      <div class="section-header">
+        <h2 id="projects-heading" class="section-title">Featured Projects</h2>
+        <span class="section-meta mono">01 — 03</span>
+      </div>
+
+      <div class="projects-grid">
+        <!-- Project 1 -->
+        <article class="card project-card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">URL Shortener API</h3>
+              <p class="card-endpoint mono">url-shortener-production-c0c683ed.up.railway.app</p>
+            </div>
+            <div class="card-links">
+              <a
+                href="https://url-shortener-production-c0c683ed.up.railway.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="icon-link mono"
+                aria-label="Live URL Shortener API"
+              >
+                Live
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+              <a
+                href="https://github.com/saidul00?tab=repositories"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="icon-link mono"
+                aria-label="URL Shortener API on GitHub"
+              >
+                Code
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <p class="card-desc">
+            Production-structured REST API built with Spring Boot 3, Spring Security, and MySQL, deployed on Railway.
+            Highlights stateless auth, custom short-code generation, and HTTP 301 redirect handling.
+          </p>
+          <ul class="tag-list" aria-label="Technologies used">
+            <li class="tag mono">Spring Boot 3</li>
+            <li class="tag mono">Spring Security</li>
+            <li class="tag mono">MySQL</li>
+            <li class="tag mono">Railway</li>
+          </ul>
+        </article>
+
+        <!-- Project 2 -->
+        <article class="card project-card">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">CallGate</h3>
+              <p class="card-endpoint mono">github.com/saidul00/CallGate</p>
+            </div>
+            <div class="card-links">
+              <a
+                href="https://github.com/saidul00/CallGate"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="icon-link mono"
+                aria-label="CallGate repository on GitHub"
+              >
+                GitHub
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <p class="card-desc">
+            Open-source, offline-first Android utility built with Android's
+            <code class="inline-code">CallScreeningService</code>. Blocks unknown callers by default with a
+            temporary auto-reverting toggle and zero background bloat.
+          </p>
+          <ul class="tag-list" aria-label="Technologies used">
+            <li class="tag mono">Android</li>
+            <li class="tag mono">CallScreeningService</li>
+            <li class="tag mono">Offline-First</li>
+            <li class="tag mono">Open Source</li>
+          </ul>
+        </article>
+
+        <!-- Project 3 (spans full width on desktop for balanced 2-column grid) -->
+        <article class="card project-card project-card-wide">
+          <div class="card-top">
+            <div>
+              <h3 class="card-title">Distributed Booking &amp; Expense Systems</h3>
+              <p class="card-endpoint mono">BookMyShow &amp; Splitwise Implementations</p>
+            </div>
+            <div class="card-links">
+              <a
+                href="https://github.com/saidul00?tab=repositories"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="icon-link mono"
+                aria-label="Distributed Booking and Expense Systems on GitHub"
+              >
+                GitHub
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17L17 7M7 7h10v10"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <p class="card-desc">
+            Backend system designs and implementations (BookMyShow &amp; Splitwise clones) demonstrating
+            Low-Level Design (LLD), concurrency handling, and relational schema modeling in Java and SQL.
+          </p>
+          <ul class="tag-list" aria-label="Technologies used">
+            <li class="tag mono">Java</li>
+            <li class="tag mono">SQL</li>
+            <li class="tag mono">Low-Level Design (LLD)</li>
+            <li class="tag mono">Concurrency</li>
+            <li class="tag mono">Schema Modeling</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Experience & Skills Section -->
+    <section id="experience" class="section" aria-labelledby="experience-heading">
+      <div class="section-header">
+        <h2 id="experience-heading" class="section-title">Experience &amp; Stack</h2>
+        <span class="section-meta mono">2021 — 2026</span>
+      </div>
+
+      <div class="card experience-card">
+        <div class="exp-header">
+          <div>
+            <h3 class="card-title">Accenture Solutions</h3>
+            <p class="exp-role">Backend Engineer · Bengaluru</p>
+          </div>
+          <time class="exp-period mono">Aug 2021 – Jan 2026</time>
+        </div>
+        <p class="card-desc">
+          Maintained and scaled backend data collection and distribution pipelines for AdTech clients across multiple teams.
+        </p>
+      </div>
+
+      <div class="stack-panel">
+        <h3 class="stack-heading">Core Stack</h3>
+        <div class="stack-groups">
+          <div class="stack-row">
+            <span class="stack-label mono">Languages &amp; Frameworks</span>
+            <ul class="tag-list">
+              <li class="tag mono">Java</li>
+              <li class="tag mono">Spring Boot</li>
+              <li class="tag mono">Spring Security</li>
+              <li class="tag mono">REST APIs</li>
+              <li class="tag mono">SQL</li>
+            </ul>
+          </div>
+
+          <div class="stack-row">
+            <span class="stack-label mono">Infrastructure &amp; Tools</span>
+            <ul class="tag-list">
+              <li class="tag mono">MySQL</li>
+              <li class="tag mono">Docker</li>
+              <li class="tag mono">Git</li>
+              <li class="tag mono">Railway</li>
+              <li class="tag mono">Linux</li>
+            </ul>
+          </div>
+
+          <div class="stack-row">
+            <span class="stack-label mono">Engineering</span>
+            <ul class="tag-list">
+              <li class="tag mono">Data Structures &amp; Algorithms</li>
+              <li class="tag mono">Low-Level Design (LLD)</li>
+              <li class="tag mono">System Design</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section" aria-labelledby="contact-heading">
+      <div class="section-header">
+        <h2 id="contact-heading" class="section-title">Contact</h2>
+        <span class="section-meta mono">Get in touch</span>
+      </div>
+
+      <div class="card contact-card">
+        <div class="contact-info">
+          <p class="contact-lead">
+            Open to backend engineering conversations, system design discussions, and open-source collaboration.
+          </p>
+          <a href="mailto:saidul543213@gmail.com" class="contact-email mono">
+            saidul543213@gmail.com
+          </a>
+        </div>
+
+        <div class="contact-actions">
+          <button
+            type="button"
+            id="copy-email-btn"
+            class="btn btn-primary copy-btn"
+            data-email="saidul543213@gmail.com"
+          >
+            <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+            <span id="copy-email-label">Copy Email</span>
+          </button>
+
+          <a href="https://github.com/saidul00" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            GitHub
+          </a>
+          <a href="https://linkedin.com/in/saidul0" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            LinkedIn
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="mono">&copy; 2026 Saidul Islam &middot; Built for saidul.tech</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
