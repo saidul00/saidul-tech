@@ -545,7 +545,18 @@ button {
 .experience-card {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
+}
+
+.exp-item {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.exp-item + .exp-item {
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
 }
 
 .exp-header {
