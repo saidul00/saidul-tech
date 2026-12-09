@@ -10,7 +10,6 @@
   var sliderThumb = document.getElementById('slider-thumb');
   var sliderTicks = document.getElementById('slider-ticks');
   var sliderSectionLabel = document.getElementById('slider-section-label');
-  var headerProgressBar = document.getElementById('header-progress-bar');
   var isScrubbing = false;
 
   var SECTIONS = [
@@ -93,6 +92,9 @@
     var maxScroll = getMaxScroll();
     var scrollY = window.scrollY || window.pageYOffset || 0;
     var progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+    if (maxScroll > 0 && scrollY >= maxScroll - 2) {
+      progress = 1;
+    }
     var pct = progress * 100;
 
     if (!isScrubbing) {
@@ -101,10 +103,6 @@
 
     sliderFill.style.width = pct.toFixed(2) + '%';
     sliderThumb.style.left = pct.toFixed(2) + '%';
-
-    if (headerProgressBar) {
-      headerProgressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
-    }
 
     var stops = getSectionStops();
     var activeLabel = stops[0].label;
