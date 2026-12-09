@@ -7,7 +7,21 @@
   var metaThemeColor = document.getElementById('meta-theme-color');
   var copyBtn = document.getElementById('copy-email-btn');
   var copyLabel = document.getElementById('copy-email-label');
+  var scrollRange = document.getElementById('scroll-range');
+  var sliderFill = document.getElementById('slider-fill');
+  var sliderThumb = document.getElementById('slider-thumb');
+  var sliderTicks = document.getElementById('slider-ticks');
+  var sliderSectionLabel = document.getElementById('slider-section-label');
+  var headerProgressBar = document.getElementById('header-progress-bar');
   var copyResetTimer = null;
+  var isScrubbing = false;
+
+  var SECTIONS = [
+    { id: 'top', label: 'Intro' },
+    { id: 'projects', label: 'Projects' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'contact', label: 'Contact' }
+  ];
 
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
@@ -95,6 +109,126 @@
     });
   }
 
+  function getMaxScroll() {
+    return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  }
+
+  function getSectionStops() {
+    var maxScroll = getMaxScroll();
+    return SECTIONS.map(function (section, index) {
+      var el = document.getElementById(section.id);
+      var top = 0;
+      if (el && index > 0) {
+        top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 88);
+      }
+      var pct = maxScroll > 0 ? Math.min(100, Math.max(0, (top / maxScroll) * 100)) : 0;
+      return {
+        id: section.id,
+        label: section.label,
+        top: top,
+        pct: pct
+      };
+    });
+  }
+
+  function renderTicks(stops) {
+    if (!sliderTicks) return;
+    sliderTicks.innerHTML = '';
+    stops.forEach(function (stop) {
+      var tick = document.createElement('span');
+      tick.className = 'slider-tick';
+      tick.style.left = stop.pct + '%';
+      tick.setAttribute('data-pct', String(stop.pct));
+      sliderTicks.appendChild(tick);
+    });
+  }
+
+  function syncScrollSlider() {
+    if (!scrollRange || !sliderFill || !sliderThumb || !sliderSectionLabel) return;
+
+    var maxScroll = getMaxScroll();
+    var scrollY = window.scrollY || window.pageYOffset || 0;
+    var progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
+    var pct = progress * 100;
+
+    if (!isScrubbing) {
+      scrollRange.value = String(Math.round(progress * 1000));
+    }
+
+    sliderFill.style.width = pct.toFixed(2) + '%';
+    sliderThumb.style.left = pct.toFixed(2) + '%';
+
+    if (headerProgressBar) {
+      headerProgressBar.style.transform = 'scaleX(' + progress.toFixed(4) + ')';
+    }
+
+    var stops = getSectionStops();
+    var activeLabel = stops[0].label;
+    var triggerY = scrollY + window.innerHeight * 0.28;
+
+    if (maxScroll > 0 && scrollY >= maxScroll - 24) {
+      activeLabel = stops[stops.length - 1].label;
+    } else {
+      for (var i = 0; i < stops.length; i++) {
+        if (triggerY >= stops[i].top) {
+          activeLabel = stops[i].label;
+        }
+      }
+    }
+
+    if (sliderSectionLabel.textContent !== activeLabel) {
+      sliderSectionLabel.textContent = activeLabel;
+      scrollRange.setAttribute('aria-valuetext', activeLabel);
+    }
+
+    if (sliderTicks) {
+      var ticks = sliderTicks.querySelectorAll('.slider-tick');
+      ticks.forEach(function (tick) {
+        var tickPct = parseFloat(tick.getAttribute('data-pct') || '0');
+        tick.classList.toggle('is-passed', pct + 0.5 >= tickPct);
+      });
+    }
+  }
+
+  function initScrollSlider() {
+    if (!scrollRange) return;
+
+    var rafPending = false;
+    function scheduleSync() {
+      if (rafPending) return;
+      rafPending = true;
+      window.requestAnimationFrame(function () {
+        rafPending = false;
+        syncScrollSlider();
+      });
+    }
+
+    function updateLayout() {
+      renderTicks(getSectionStops());
+      syncScrollSlider();
+    }
+
+    scrollRange.addEventListener('input', function () {
+      isScrubbing = true;
+      var maxScroll = getMaxScroll();
+      var targetY = (Number(scrollRange.value) / 1000) * maxScroll;
+      window.scrollTo({ top: targetY, behavior: 'auto' });
+      syncScrollSlider();
+    });
+
+    scrollRange.addEventListener('change', function () {
+      isScrubbing = false;
+      syncScrollSlider();
+    });
+
+    window.addEventListener('scroll', scheduleSync, { passive: true });
+    window.addEventListener('resize', updateLayout, { passive: true });
+    window.addEventListener('load', updateLayout);
+
+    updateLayout();
+  }
+
   initTheme();
   initCopyEmail();
+  initScrollSlider();
 })();
