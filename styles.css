@@ -378,7 +378,7 @@ button {
 
 .hero {
   padding-top: clamp(48px, 8vw, 92px);
-  padding-bottom: clamp(44px, 6vw, 72px);
+  padding-bottom: clamp(68px, 9vw, 112px);
 }
 
 .hero-content {
@@ -407,14 +407,6 @@ button {
   color: var(--text-muted);
   font-size: clamp(1rem, 1.3vw, 1.15rem);
   line-height: 1.7;
-  margin-bottom: 30px;
-}
-
-.hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
 }
 
 /* ==========================================================================
@@ -889,7 +881,6 @@ button {
     height: 34px;
   }
 
-  .hero-actions .btn,
   .contact-actions .btn {
     min-height: 42px;
   }
