@@ -221,7 +221,15 @@ button {
   border-radius: var(--radius-pill);
   border: 1px solid var(--border);
   background: var(--surface);
-  transition: border-color var(--transition), background-color var(--transition);
+  transition: border-color var(--transition), background-color var(--transition), transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.scroll-slider.is-snapping-down {
+  animation: pill-kick-right 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.scroll-slider.is-snapping-up {
+  animation: pill-kick-left 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .scroll-slider:hover,
@@ -254,6 +262,7 @@ button {
   width: 0%;
   border-radius: var(--radius-pill);
   background: var(--accent);
+  transition: width 540ms cubic-bezier(0.34, 1.72, 0.56, 1);
 }
 
 .slider-ticks {
@@ -265,13 +274,13 @@ button {
 .slider-tick {
   position: absolute;
   top: 50%;
-  width: 4px;
-  height: 4px;
+  width: 5px;
+  height: 5px;
   border-radius: 50%;
   background: var(--text-muted);
   opacity: 0.45;
   transform: translate(-50%, -50%);
-  transition: opacity var(--transition), background-color var(--transition);
+  transition: opacity 220ms ease, background-color 220ms ease, transform 380ms cubic-bezier(0.34, 1.65, 0.64, 1);
 }
 
 .slider-tick.is-passed {
@@ -279,19 +288,27 @@ button {
   opacity: 1;
 }
 
+.slider-tick.is-active {
+  transform: translate(-50%, -50%) scale(1.25);
+}
+
 .slider-thumb {
   position: absolute;
   top: 50%;
   left: 0%;
-  width: 10px;
-  height: 10px;
+  width: 11px;
+  height: 11px;
   border-radius: 50%;
   background: var(--text);
   border: 2px solid var(--accent);
-  box-shadow: 0 0 8px var(--accent-soft);
+  box-shadow: 0 0 10px var(--accent-soft);
   transform: translate(-50%, -50%);
   pointer-events: none;
-  transition: transform var(--transition);
+  transition: left 540ms cubic-bezier(0.34, 1.72, 0.56, 1);
+}
+
+.slider-thumb.is-snapping {
+  animation: rubber-snap 520ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .slider-range {
@@ -311,6 +328,68 @@ button {
   white-space: nowrap;
   min-width: 72px;
   text-align: left;
+  display: inline-block;
+}
+
+.slider-label.is-snapping {
+  animation: label-pop 380ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes rubber-snap {
+  0% {
+    transform: translate(-50%, -50%) scaleX(1) scaleY(1);
+  }
+  28% {
+    transform: translate(-50%, -50%) scaleX(1.75) scaleY(0.68);
+  }
+  62% {
+    transform: translate(-50%, -50%) scaleX(0.82) scaleY(1.22);
+  }
+  84% {
+    transform: translate(-50%, -50%) scaleX(1.08) scaleY(0.94);
+  }
+  100% {
+    transform: translate(-50%, -50%) scaleX(1) scaleY(1);
+  }
+}
+
+@keyframes label-pop {
+  0% {
+    opacity: 0.45;
+    transform: translateY(3px) scale(0.94);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(-1.5px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes pill-kick-right {
+  0% {
+    transform: translateX(0);
+  }
+  38% {
+    transform: translateX(3px);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@keyframes pill-kick-left {
+  0% {
+    transform: translateX(0);
+  }
+  38% {
+    transform: translateX(-3px);
+  }
+  100% {
+    transform: translateX(0);
+  }
 }
 
 .header-actions {

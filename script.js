@@ -5,12 +5,12 @@
   var root = document.documentElement;
   var themeToggle = document.getElementById('theme-toggle');
   var metaThemeColor = document.getElementById('meta-theme-color');
+  var scrollSlider = document.querySelector('.scroll-slider');
   var scrollRange = document.getElementById('scroll-range');
   var sliderFill = document.getElementById('slider-fill');
   var sliderThumb = document.getElementById('slider-thumb');
   var sliderTicks = document.getElementById('slider-ticks');
   var sliderSectionLabel = document.getElementById('slider-section-label');
-  var isScrubbing = false;
 
   var SECTIONS = [
     { id: 'top', label: 'Intro' },
@@ -18,6 +18,10 @@
     { id: 'experience', label: 'Experience' },
     { id: 'contact', label: 'Contact' }
   ];
+
+  var activeIndex = 0;
+  var jumpLockTimer = null;
+  var isProgrammaticJump = false;
 
   function applyTheme(theme) {
     root.setAttribute('data-theme', theme);
@@ -58,14 +62,17 @@
 
   function getSectionStops() {
     var maxScroll = getMaxScroll();
+    var lastIndex = SECTIONS.length - 1;
+
     return SECTIONS.map(function (section, index) {
       var el = document.getElementById(section.id);
       var top = 0;
       if (el && index > 0) {
-        top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - 88);
+        top = Math.min(maxScroll, Math.max(0, el.getBoundingClientRect().top + window.scrollY - 82));
       }
-      var pct = maxScroll > 0 ? Math.min(100, Math.max(0, (top / maxScroll) * 100)) : 0;
+      var pct = lastIndex > 0 ? (index / lastIndex) * 100 : 0;
       return {
+        index: index,
         id: section.id,
         label: section.label,
         top: top,
@@ -80,55 +87,88 @@
     stops.forEach(function (stop) {
       var tick = document.createElement('span');
       tick.className = 'slider-tick';
-      tick.style.left = stop.pct + '%';
-      tick.setAttribute('data-pct', String(stop.pct));
+      tick.style.left = stop.pct.toFixed(2) + '%';
+      tick.setAttribute('data-index', String(stop.index));
       sliderTicks.appendChild(tick);
     });
   }
 
-  function syncScrollSlider() {
+  function triggerRubberSnap(direction) {
+    if (sliderThumb) {
+      sliderThumb.classList.remove('is-snapping');
+      void sliderThumb.offsetWidth;
+      sliderThumb.classList.add('is-snapping');
+    }
+
+    if (sliderSectionLabel) {
+      sliderSectionLabel.classList.remove('is-snapping');
+      void sliderSectionLabel.offsetWidth;
+      sliderSectionLabel.classList.add('is-snapping');
+    }
+
+    if (scrollSlider && direction !== 0) {
+      scrollSlider.classList.remove('is-snapping-down', 'is-snapping-up');
+      void scrollSlider.offsetWidth;
+      scrollSlider.classList.add(direction > 0 ? 'is-snapping-down' : 'is-snapping-up');
+    }
+  }
+
+  function setSliderToIndex(nextIndex, stops, animate) {
     if (!scrollRange || !sliderFill || !sliderThumb || !sliderSectionLabel) return;
 
-    var maxScroll = getMaxScroll();
-    var scrollY = window.scrollY || window.pageYOffset || 0;
-    var progress = maxScroll > 0 ? Math.min(1, Math.max(0, scrollY / maxScroll)) : 0;
-    if (maxScroll > 0 && scrollY >= maxScroll - 2) {
-      progress = 1;
-    }
-    var pct = progress * 100;
+    var clamped = Math.min(stops.length - 1, Math.max(0, nextIndex));
+    var stop = stops[clamped];
+    var direction = clamped - activeIndex;
+    activeIndex = clamped;
 
-    if (!isScrubbing) {
-      scrollRange.value = String(Math.round(progress * 1000));
-    }
+    scrollRange.value = String(clamped);
+    scrollRange.setAttribute('aria-valuetext', stop.label);
 
-    sliderFill.style.width = pct.toFixed(2) + '%';
-    sliderThumb.style.left = pct.toFixed(2) + '%';
+    sliderFill.style.width = stop.pct.toFixed(2) + '%';
+    sliderThumb.style.left = stop.pct.toFixed(2) + '%';
 
-    var stops = getSectionStops();
-    var activeLabel = stops[0].label;
-    var triggerY = scrollY + window.innerHeight * 0.28;
-
-    if (maxScroll > 0 && scrollY >= maxScroll - 24) {
-      activeLabel = stops[stops.length - 1].label;
-    } else {
-      for (var i = 0; i < stops.length; i++) {
-        if (triggerY >= stops[i].top) {
-          activeLabel = stops[i].label;
-        }
-      }
-    }
-
-    if (sliderSectionLabel.textContent !== activeLabel) {
-      sliderSectionLabel.textContent = activeLabel;
-      scrollRange.setAttribute('aria-valuetext', activeLabel);
+    if (sliderSectionLabel.textContent !== stop.label) {
+      sliderSectionLabel.textContent = stop.label;
     }
 
     if (sliderTicks) {
       var ticks = sliderTicks.querySelectorAll('.slider-tick');
       ticks.forEach(function (tick) {
-        var tickPct = parseFloat(tick.getAttribute('data-pct') || '0');
-        tick.classList.toggle('is-passed', pct + 0.5 >= tickPct);
+        var idx = Number(tick.getAttribute('data-index'));
+        tick.classList.toggle('is-passed', idx <= clamped);
+        tick.classList.toggle('is-active', idx === clamped);
       });
+    }
+
+    if (animate && direction !== 0) {
+      triggerRubberSnap(direction);
+    }
+  }
+
+  function detectActiveIndex(stops) {
+    var maxScroll = getMaxScroll();
+    var scrollY = window.scrollY || window.pageYOffset || 0;
+    var triggerY = scrollY + window.innerHeight * 0.28;
+
+    if (maxScroll > 0 && scrollY >= maxScroll - 24) {
+      return stops.length - 1;
+    }
+
+    var detected = 0;
+    for (var i = 0; i < stops.length; i++) {
+      if (triggerY >= stops[i].top) {
+        detected = i;
+      }
+    }
+    return detected;
+  }
+
+  function syncFromScroll() {
+    if (isProgrammaticJump) return;
+    var stops = getSectionStops();
+    var nextIndex = detectActiveIndex(stops);
+    if (nextIndex !== activeIndex) {
+      setSliderToIndex(nextIndex, stops, true);
     }
   }
 
@@ -141,26 +181,33 @@
       rafPending = true;
       window.requestAnimationFrame(function () {
         rafPending = false;
-        syncScrollSlider();
+        syncFromScroll();
       });
     }
 
     function updateLayout() {
-      renderTicks(getSectionStops());
-      syncScrollSlider();
+      var stops = getSectionStops();
+      renderTicks(stops);
+      var current = detectActiveIndex(stops);
+      setSliderToIndex(current, stops, false);
     }
 
     scrollRange.addEventListener('input', function () {
-      isScrubbing = true;
-      var maxScroll = getMaxScroll();
-      var targetY = (Number(scrollRange.value) / 1000) * maxScroll;
-      window.scrollTo({ top: targetY, behavior: 'auto' });
-      syncScrollSlider();
-    });
+      var stops = getSectionStops();
+      var targetIndex = Number(scrollRange.value);
+      var targetStop = stops[targetIndex];
+      if (!targetStop) return;
 
-    scrollRange.addEventListener('change', function () {
-      isScrubbing = false;
-      syncScrollSlider();
+      isProgrammaticJump = true;
+      if (jumpLockTimer) {
+        window.clearTimeout(jumpLockTimer);
+      }
+      jumpLockTimer = window.setTimeout(function () {
+        isProgrammaticJump = false;
+      }, 700);
+
+      setSliderToIndex(targetIndex, stops, targetIndex !== activeIndex);
+      window.scrollTo({ top: targetStop.top, behavior: 'smooth' });
     });
 
     window.addEventListener('scroll', scheduleSync, { passive: true });
