@@ -772,36 +772,8 @@ button {
 
 .contact-card {
   display: flex;
-  flex-direction: column;
-  gap: 20px;
-}
-
-@media (min-width: 768px) {
-  .contact-card {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-    gap: 32px;
-  }
-}
-
-.contact-lead {
-  font-size: 14.5px;
-  color: var(--text-muted);
-  margin-bottom: 10px;
-  max-width: 520px;
-}
-
-.contact-email {
-  display: inline-block;
-  font-size: 14px;
-  color: var(--text);
-  word-break: break-word;
-  transition: color var(--transition);
-}
-
-.contact-email:hover {
-  color: var(--accent-text);
+  align-items: center;
+  justify-content: flex-start;
 }
 
 .contact-actions {
@@ -809,7 +781,6 @@ button {
   flex-wrap: wrap;
   align-items: center;
   gap: 10px;
-  flex-shrink: 0;
 }
 
 .copy-btn .icon-check {
