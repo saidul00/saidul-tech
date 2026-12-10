@@ -284,8 +284,10 @@
     }
 
     function playCard(card) {
-      card.classList.remove('is-playing');
-      void card.offsetWidth;
+      if (card.classList.contains('is-playing')) {
+        card.classList.remove('is-playing');
+        void card.offsetWidth;
+      }
       card.classList.add('is-playing');
       startUrlJuggle(card);
     }

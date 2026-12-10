@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>saidul.tech</title>
-  <meta name="description" content="I build things with code, for the love of the game." />
+  <meta name="description" content="Saidul — Self-taught software developer in Bengaluru, India building Java, Spring Boot, SQL, and Android projects including URL Shortener, CallGate, and BMS." />
   <meta name="author" content="Saidul" />
   <meta name="robots" content="index, follow" />
   <meta name="theme-color" content="#0a0a0b" id="meta-theme-color" />
@@ -23,13 +23,70 @@
   <meta name="twitter:title" content="Saidul — A self taught developer" />
   <meta name="twitter:description" content="I build things with code, for the love of the game." />
 
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
+          "@id": "https://saidul.tech/#website",
+          "url": "https://saidul.tech/",
+          "name": "saidul.tech",
+          "description": "Portfolio of Saidul, software developer in Bengaluru, India."
+        },
+        {
+          "@type": "Person",
+          "@id": "https://saidul.tech/#person",
+          "name": "Saidul",
+          "url": "https://saidul.tech/",
+          "jobTitle": "Software Developer",
+          "description": "Self-taught software developer in Bengaluru, India building Java, Spring Boot, SQL, and Android systems.",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Bengaluru",
+            "addressCountry": "IN"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Aligarh Muslim University"
+          },
+          "worksFor": {
+            "@type": "Organization",
+            "name": "Accenture Solutions"
+          },
+          "knowsAbout": [
+            "Java",
+            "Spring Boot",
+            "Spring Security",
+            "REST APIs",
+            "SQL",
+            "MySQL",
+            "Docker",
+            "System Design",
+            "Low-Level Design",
+            "Android"
+          ],
+          "sameAs": [
+            "https://github.com/saidul00",
+            "https://linkedin.com/in/saidul0",
+            "https://open.spotify.com/playlist/6FLMqE39JofzWFRGF4LjV0"
+          ]
+        }
+      ]
+    }
+  </script>
+
   <!-- Inline SVG Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0a0b' stroke='%23222226' stroke-width='1.5'/%3E%3Cpath d='M9 11l5 5-5 5' fill='none' stroke='%2310b981' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M16.5 21h6.5' fill='none' stroke='%23ededef' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E" />
 
-  <!-- Typography: Inter & JetBrains Mono with system fallbacks -->
+  <!-- Typography: Non-blocking Inter & JetBrains Mono with system fallbacks -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+  <noscript>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  </noscript>
 
   <!-- Prevent theme flash on load -->
   <script>
@@ -349,7 +406,7 @@
           <h3 class="stack-heading">Education</h3>
           <div>
             <p class="card-title org-heading edu-org">
-              <img src="amu-logo.jpg" alt="" class="amu-logo" width="22" height="22" />
+              <img src="amu-logo.jpg" alt="" class="amu-logo" width="22" height="22" loading="lazy" decoding="async" />
               <span class="wordmark-amu">AMU</span>
             </p>
             <p class="exp-role">BA Economics</p>
@@ -409,6 +466,6 @@
     </div>
   </footer>
 
-  <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>

@@ -21,7 +21,6 @@
   --tag-border: #222226;
   --btn-primary-bg: #ededef;
   --btn-primary-text: #0a0a0b;
-  --btn-primary-hover: #ffffff;
   --header-bg: rgba(10, 10, 11, 0.84);
   --focus-ring: #10b981;
   --stage-bg: #0e0e11;
@@ -65,7 +64,6 @@
   --tag-border: #e4e4e7;
   --btn-primary-bg: #111113;
   --btn-primary-text: #fafafa;
-  --btn-primary-hover: #27272a;
   --header-bg: rgba(250, 250, 250, 0.86);
   --focus-ring: #059669;
   --stage-bg: #f4f4f6;
@@ -558,15 +556,6 @@ button {
   transform: translateY(1px);
 }
 
-.btn-primary {
-  background-color: var(--btn-primary-bg);
-  color: var(--btn-primary-text);
-}
-
-.btn-primary:hover {
-  background-color: var(--btn-primary-hover);
-}
-
 .btn-secondary {
   background-color: var(--surface);
   color: var(--text);
@@ -704,17 +693,6 @@ button {
 .icon-link:hover {
   color: var(--accent-text);
   border-color: var(--border-hover);
-}
-
-.inline-code {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--text);
-  background-color: var(--tag-bg);
-  border: 1px solid var(--tag-border);
-  border-radius: 4px;
-  padding: 1px 5px;
-  overflow-wrap: anywhere;
 }
 
 .tag-list {
