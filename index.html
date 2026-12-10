@@ -130,27 +130,21 @@
     <section id="projects" class="section" aria-labelledby="projects-heading">
       <div class="section-header">
         <h2 id="projects-heading" class="section-title">Featured Projects</h2>
-        <span class="section-meta mono">01 — 03</span>
       </div>
 
-      <div class="projects-grid" id="projects-grid">
+      <div class="projects-grid">
         <!-- Project 1 -->
-        <article
-          class="card project-card"
-          data-project="shortener"
-          data-preview-title="URL Shortener API"
-          data-preview-flow="Client → Spring Security → Service → MySQL"
-        >
+        <article class="card project-card">
           <div class="card-header">
-            <h3 class="card-title">URL Shortener API</h3>
-            <p class="card-summary">Spring Boot 3 API for short URLs &amp; 301s.</p>
+            <h3 class="card-title">URL Shortener</h3>
+            <p class="card-summary">Shortens long URLs into concise links.</p>
             <div class="card-links">
               <a
                 href="https://url-shortener-production-c0c683ed.up.railway.app"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="icon-link mono"
-                aria-label="Live URL Shortener API"
+                aria-label="Live URL Shortener"
               >
                 Live
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -162,7 +156,7 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 class="icon-link mono"
-                aria-label="URL Shortener API on GitHub"
+                aria-label="URL Shortener on GitHub"
               >
                 Code
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -172,15 +166,9 @@
             </div>
           </div>
           <div class="card-footer-stage">
-            <ul class="tag-list" aria-label="Technologies used">
-              <li class="tag mono">Spring Boot 3</li>
-              <li class="tag mono">Spring Security</li>
-              <li class="tag mono">MySQL</li>
-              <li class="tag mono">Railway</li>
-            </ul>
             <div class="micro-stage micro-shortener" aria-hidden="true">
               <div class="url-collapse-pill mono">
-                <span class="url-long">https://example.com/blog/2026/backend-architecture...</span>
+                <span class="url-long">https://example.com/blog/2026</span>
                 <span class="url-short">.../fkF8LK</span>
               </div>
               <span class="badge-301 mono">301 Redirect</span>
@@ -189,12 +177,7 @@
         </article>
 
         <!-- Project 2 -->
-        <article
-          class="card project-card"
-          data-project="callgate"
-          data-preview-title="CallGate"
-          data-preview-flow="Incoming Call → CallScreeningService → Local Rules → Block"
-        >
+        <article class="card project-card">
           <div class="card-header">
             <h3 class="card-title">CallGate</h3>
             <p class="card-summary">Offline-first Android call blocker.</p>
@@ -214,12 +197,6 @@
             </div>
           </div>
           <div class="card-footer-stage">
-            <ul class="tag-list" aria-label="Technologies used">
-              <li class="tag mono">Android</li>
-              <li class="tag mono">CallScreeningService</li>
-              <li class="tag mono">Offline-First</li>
-              <li class="tag mono">Open Source</li>
-            </ul>
             <div class="micro-stage micro-callgate" aria-hidden="true">
               <div class="android-pill">
                 <span class="shield-wrap">
@@ -237,22 +214,17 @@
         </article>
 
         <!-- Project 3 -->
-        <article
-          class="card project-card project-card-wide"
-          data-project="systems"
-          data-preview-title="System Design & LLD"
-          data-preview-flow="@Transactional → Optimistic Lock → Commit"
-        >
+        <article class="card project-card project-card-wide">
           <div class="card-header">
-            <h3 class="card-title">Distributed Booking &amp; Expense Systems</h3>
-            <p class="card-summary">BookMyShow &amp; Splitwise LLD in Java &amp; SQL.</p>
+            <h3 class="card-title">BMS</h3>
+            <p class="card-summary">Distributed movie ticket booking system.</p>
             <div class="card-links">
               <a
                 href="https://github.com/saidul00?tab=repositories"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="icon-link mono"
-                aria-label="Distributed Booking and Expense Systems on GitHub"
+                aria-label="BMS repository on GitHub"
               >
                 GitHub
                 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -262,13 +234,6 @@
             </div>
           </div>
           <div class="card-footer-stage">
-            <ul class="tag-list" aria-label="Technologies used">
-              <li class="tag mono">Java</li>
-              <li class="tag mono">SQL</li>
-              <li class="tag mono">Low-Level Design (LLD)</li>
-              <li class="tag mono">Concurrency</li>
-              <li class="tag mono">Schema Modeling</li>
-            </ul>
             <div class="micro-stage micro-systems" aria-hidden="true">
               <div class="seat-cluster">
                 <div class="seat-grid">
@@ -286,12 +251,10 @@
                   <span class="seat-state-locked">Locked</span>
                 </span>
               </div>
-              <div class="split-widget">
-                <span class="split-label mono">&#8377;1,200 &rarr; 3&times; &#8377;400</span>
-                <div class="split-bar">
-                  <span class="split-seg split-seg-1"></span>
-                  <span class="split-seg split-seg-2"></span>
-                  <span class="split-seg split-seg-3"></span>
+              <div class="tx-widget">
+                <span class="tx-label mono">@Transactional</span>
+                <div class="tx-bar">
+                  <span class="tx-fill"></span>
                 </div>
               </div>
             </div>
@@ -304,7 +267,6 @@
     <section id="experience" class="section" aria-labelledby="experience-heading">
       <div class="section-header">
         <h2 id="experience-heading" class="section-title">Experience &amp; Stack</h2>
-        <span class="section-meta mono">2018 — 2026</span>
       </div>
 
       <div class="experience-grid">
@@ -411,7 +373,6 @@
     <section id="contact" class="section" aria-labelledby="contact-heading">
       <div class="section-header">
         <h2 id="contact-heading" class="section-title">Contact</h2>
-        <span class="section-meta mono">Get in touch</span>
       </div>
 
       <div class="card contact-card">
@@ -441,11 +402,6 @@
       </div>
     </section>
   </main>
-
-  <div id="project-preview" class="project-preview" aria-hidden="true">
-    <span class="preview-title mono" id="preview-title"></span>
-    <span class="preview-flow mono" id="preview-flow"></span>
-  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner">
