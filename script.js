@@ -294,7 +294,45 @@
     }
   }
 
+  function initCursorGlow() {
+    var glow = document.getElementById('cursor-glow');
+    if (!glow) return;
+
+    var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!canHover || reduceMotion) return;
+
+    var targetX = 0;
+    var targetY = 0;
+    var rafId = null;
+
+    function updateGlow() {
+      rafId = null;
+      glow.style.setProperty('--cursor-x', targetX.toFixed(1) + 'px');
+      glow.style.setProperty('--cursor-y', targetY.toFixed(1) + 'px');
+    }
+
+    document.addEventListener(
+      'pointermove',
+      function (event) {
+        if (event.pointerType === 'touch') return;
+        targetX = event.clientX;
+        targetY = event.clientY;
+        glow.classList.add('is-active');
+        if (!rafId) {
+          rafId = window.requestAnimationFrame(updateGlow);
+        }
+      },
+      { passive: true }
+    );
+
+    document.addEventListener('mouseleave', function () {
+      glow.classList.remove('is-active');
+    });
+  }
+
   initTheme();
   initScrollSlider();
   initProjectAnimations();
+  initCursorGlow();
 })();
