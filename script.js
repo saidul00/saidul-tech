@@ -222,17 +222,77 @@
     if (!cards.length) return;
 
     var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var hasScrolled = (window.scrollY || window.pageYOffset || 0) > 8;
     var visibleSet = new Set();
+    var juggleTimer = null;
+
+    var JUGGLE_FRAMES = [
+      'https://ex4mple.c0m/bl9g/2x6/a',
+      'ex9m.c0/b7k/2q4/x9K',
+      'x7p.co/9kQ2mP',
+      '.../aQ4vL8',
+      '.../zT7nR3',
+      '.../mP3wK9',
+      '.../cV8jQ2',
+      '.../9xK4bL'
+    ];
+
+    function stopUrlJuggle(card) {
+      var urlDisplay = card.querySelector('.url-display');
+      if (!urlDisplay) return;
+      if (juggleTimer) {
+        window.clearTimeout(juggleTimer);
+        juggleTimer = null;
+      }
+      urlDisplay.classList.remove('is-juggling', 'is-shortened');
+      urlDisplay.textContent = urlDisplay.getAttribute('data-long') || '';
+    }
+
+    function startUrlJuggle(card) {
+      var urlDisplay = card.querySelector('.url-display');
+      if (!urlDisplay) return;
+
+      stopUrlJuggle(card);
+      var shortText = urlDisplay.getAttribute('data-short') || '.../fkF8LK';
+
+      if (reduceMotion) {
+        urlDisplay.textContent = shortText;
+        urlDisplay.classList.add('is-shortened');
+        return;
+      }
+
+      urlDisplay.classList.add('is-juggling');
+      var step = 0;
+
+      function nextFrame() {
+        if (!card.classList.contains('is-playing')) return;
+        if (step < JUGGLE_FRAMES.length) {
+          urlDisplay.textContent = JUGGLE_FRAMES[step];
+          step += 1;
+          juggleTimer = window.setTimeout(nextFrame, 65);
+        } else {
+          urlDisplay.classList.remove('is-juggling');
+          void urlDisplay.offsetWidth;
+          urlDisplay.textContent = shortText;
+          urlDisplay.classList.add('is-shortened');
+          juggleTimer = null;
+        }
+      }
+
+      juggleTimer = window.setTimeout(nextFrame, 75);
+    }
 
     function playCard(card) {
       card.classList.remove('is-playing');
       void card.offsetWidth;
       card.classList.add('is-playing');
+      startUrlJuggle(card);
     }
 
     function resetCard(card) {
       card.classList.remove('is-playing');
+      stopUrlJuggle(card);
     }
 
     if (canHover) {

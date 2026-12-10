@@ -760,7 +760,7 @@ button {
   overflow: hidden;
 }
 
-/* 1. URL Shortener: Long URL collapse -> .../fkF8LK + 301 Redirect bounce */
+/* 1. URL Shortener: Long URL juggle & scramble -> .../fkF8LK + 301 Redirect bounce */
 .micro-shortener {
   gap: 8px;
 }
@@ -776,18 +776,25 @@ button {
   overflow: hidden;
 }
 
-.url-long {
+.url-display {
   display: inline-block;
-  max-width: 240px;
   white-space: nowrap;
   overflow: hidden;
-  opacity: 1;
+  text-overflow: ellipsis;
+  max-width: 100%;
+  transform-origin: left center;
+  transition: color 180ms ease;
 }
 
-.url-short {
-  flex-shrink: 0;
+.url-display.is-juggling {
+  color: var(--accent-text);
+  animation: url-juggle 560ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.url-display.is-shortened {
   color: var(--text);
   font-weight: 500;
+  animation: url-snap 300ms cubic-bezier(0.34, 1.65, 0.64, 1);
 }
 
 .badge-301 {
@@ -795,45 +802,82 @@ button {
   font-size: 10.5px;
   font-weight: 500;
   line-height: 1;
-  padding: 5px 8px;
+  max-width: 0;
+  padding: 5px 0;
+  border-width: 0;
+  border-style: solid;
+  border-color: var(--badge-border);
   border-radius: var(--radius-pill);
   background: var(--badge-bg);
   color: var(--badge-text);
-  border: 1px solid var(--badge-border);
+  overflow: hidden;
+  white-space: nowrap;
   opacity: 0;
   transform: scale(0.6);
 }
 
-.project-card.is-playing .url-long {
-  animation: url-collapse 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
 .project-card.is-playing .badge-301 {
-  animation: badge-bounce 460ms cubic-bezier(0.34, 1.65, 0.64, 1) 520ms forwards;
+  animation: badge-bounce 460ms cubic-bezier(0.34, 1.65, 0.64, 1) 540ms forwards;
 }
 
-@keyframes url-collapse {
-  0%,
-  16% {
-    max-width: 240px;
-    opacity: 1;
+@keyframes url-juggle {
+  0% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  18% {
+    transform: translateY(-2.5px) rotate(-1.3deg) scale(0.98);
+  }
+  36% {
+    transform: translateY(2.5px) rotate(1.2deg) scale(0.96);
+  }
+  54% {
+    transform: translateY(-2px) rotate(-0.9deg) scale(0.95);
+  }
+  72% {
+    transform: translateY(1.5px) rotate(0.7deg) scale(0.97);
   }
   100% {
-    max-width: 0;
-    opacity: 0;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes url-snap {
+  0% {
+    transform: scale(0.86);
+  }
+  65% {
+    transform: scale(1.08);
+  }
+  100% {
+    transform: scale(1);
   }
 }
 
 @keyframes badge-bounce {
   0% {
+    max-width: 0;
+    padding: 5px 0;
+    border-width: 0;
     opacity: 0;
     transform: scale(0.55);
   }
-  68% {
+  30% {
+    max-width: 110px;
+    padding: 5px 8px;
+    border-width: 1px;
+    opacity: 0.9;
+  }
+  72% {
+    max-width: 110px;
+    padding: 5px 8px;
+    border-width: 1px;
     opacity: 1;
-    transform: scale(1.12);
+    transform: scale(1.1);
   }
   100% {
+    max-width: 110px;
+    padding: 5px 8px;
+    border-width: 1px;
     opacity: 1;
     transform: scale(1);
   }
@@ -1096,12 +1140,10 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .project-card.is-playing .url-long {
-    max-width: 0;
-    opacity: 0;
-  }
-
   .project-card.is-playing .badge-301 {
+    max-width: 110px;
+    padding: 5px 8px;
+    border-width: 1px;
     opacity: 1;
     transform: scale(1);
   }
