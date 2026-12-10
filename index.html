@@ -133,9 +133,14 @@
         <span class="section-meta mono">01 — 03</span>
       </div>
 
-      <div class="projects-grid">
+      <div class="projects-grid" id="projects-grid">
         <!-- Project 1 -->
-        <article class="card project-card">
+        <article
+          class="card project-card"
+          data-project="shortener"
+          data-preview-title="URL Shortener API"
+          data-preview-flow="Client → Spring Security → Service → MySQL"
+        >
           <div class="card-header">
             <h3 class="card-title">URL Shortener API</h3>
             <p class="card-endpoint mono" title="url-shortener-production-c0c683ed.up.railway.app">
@@ -172,16 +177,30 @@
             Production-structured REST API built with Spring Boot 3, Spring Security, and MySQL, deployed on Railway.
             Highlights stateless auth, custom short-code generation, and HTTP 301 redirect handling.
           </p>
-          <ul class="tag-list" aria-label="Technologies used">
-            <li class="tag mono">Spring Boot 3</li>
-            <li class="tag mono">Spring Security</li>
-            <li class="tag mono">MySQL</li>
-            <li class="tag mono">Railway</li>
-          </ul>
+          <div class="card-footer-stage">
+            <ul class="tag-list" aria-label="Technologies used">
+              <li class="tag mono">Spring Boot 3</li>
+              <li class="tag mono">Spring Security</li>
+              <li class="tag mono">MySQL</li>
+              <li class="tag mono">Railway</li>
+            </ul>
+            <div class="micro-stage micro-shortener" aria-hidden="true">
+              <div class="url-collapse-pill mono">
+                <span class="url-long">https://example.com/blog/2026/backend-architecture...</span>
+                <span class="url-short">.../fkF8LK</span>
+              </div>
+              <span class="badge-301 mono">301 Redirect</span>
+            </div>
+          </div>
         </article>
 
         <!-- Project 2 -->
-        <article class="card project-card">
+        <article
+          class="card project-card"
+          data-project="callgate"
+          data-preview-title="CallGate"
+          data-preview-flow="Incoming Call → CallScreeningService → Local Rules → Block"
+        >
           <div class="card-header">
             <h3 class="card-title">CallGate</h3>
             <p class="card-endpoint mono">github.com/saidul00/CallGate</p>
@@ -205,16 +224,36 @@
             <code class="inline-code">CallScreeningService</code>. Blocks unknown callers by default with a
             temporary auto-reverting toggle and zero background bloat.
           </p>
-          <ul class="tag-list" aria-label="Technologies used">
-            <li class="tag mono">Android</li>
-            <li class="tag mono">CallScreeningService</li>
-            <li class="tag mono">Offline-First</li>
-            <li class="tag mono">Open Source</li>
-          </ul>
+          <div class="card-footer-stage">
+            <ul class="tag-list" aria-label="Technologies used">
+              <li class="tag mono">Android</li>
+              <li class="tag mono">CallScreeningService</li>
+              <li class="tag mono">Offline-First</li>
+              <li class="tag mono">Open Source</li>
+            </ul>
+            <div class="micro-stage micro-callgate" aria-hidden="true">
+              <div class="android-pill">
+                <span class="shield-wrap">
+                  <svg class="shield-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  </svg>
+                </span>
+                <div class="call-flip mono">
+                  <span class="call-number">+91 &bull;&bull;&bull;&bull;&bull; &bull;4821</span>
+                  <span class="call-status">Blocked &middot; Offline</span>
+                </div>
+              </div>
+            </div>
+          </div>
         </article>
 
         <!-- Project 3 -->
-        <article class="card project-card project-card-wide">
+        <article
+          class="card project-card project-card-wide"
+          data-project="systems"
+          data-preview-title="System Design & LLD"
+          data-preview-flow="@Transactional → Optimistic Lock → Commit"
+        >
           <div class="card-header">
             <h3 class="card-title">Distributed Booking &amp; Expense Systems</h3>
             <p class="card-endpoint mono">BookMyShow &amp; Splitwise Implementations</p>
@@ -237,13 +276,41 @@
             Backend system designs and implementations (BookMyShow &amp; Splitwise clones) demonstrating
             Low-Level Design (LLD), concurrency handling, and relational schema modeling in Java and SQL.
           </p>
-          <ul class="tag-list" aria-label="Technologies used">
-            <li class="tag mono">Java</li>
-            <li class="tag mono">SQL</li>
-            <li class="tag mono">Low-Level Design (LLD)</li>
-            <li class="tag mono">Concurrency</li>
-            <li class="tag mono">Schema Modeling</li>
-          </ul>
+          <div class="card-footer-stage">
+            <ul class="tag-list" aria-label="Technologies used">
+              <li class="tag mono">Java</li>
+              <li class="tag mono">SQL</li>
+              <li class="tag mono">Low-Level Design (LLD)</li>
+              <li class="tag mono">Concurrency</li>
+              <li class="tag mono">Schema Modeling</li>
+            </ul>
+            <div class="micro-stage micro-systems" aria-hidden="true">
+              <div class="seat-cluster">
+                <div class="seat-grid">
+                  <span class="seat"></span>
+                  <span class="seat seat-target seat-target-1"></span>
+                  <span class="seat"></span>
+                  <span class="seat"></span>
+                  <span class="seat"></span>
+                  <span class="seat"></span>
+                  <span class="seat seat-target seat-target-2"></span>
+                  <span class="seat"></span>
+                </div>
+                <span class="seat-state mono">
+                  <span class="seat-state-avail">Available</span>
+                  <span class="seat-state-locked">Locked</span>
+                </span>
+              </div>
+              <div class="split-widget">
+                <span class="split-label mono">&#8377;1,200 &rarr; 3&times; &#8377;400</span>
+                <div class="split-bar">
+                  <span class="split-seg split-seg-1"></span>
+                  <span class="split-seg split-seg-2"></span>
+                  <span class="split-seg split-seg-3"></span>
+                </div>
+              </div>
+            </div>
+          </div>
         </article>
       </div>
     </section>
@@ -371,6 +438,11 @@
       </div>
     </section>
   </main>
+
+  <div id="project-preview" class="project-preview" aria-hidden="true">
+    <span class="preview-title mono" id="preview-title"></span>
+    <span class="preview-flow mono" id="preview-flow"></span>
+  </div>
 
   <footer class="site-footer">
     <div class="container footer-inner">

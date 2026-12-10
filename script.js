@@ -217,6 +217,152 @@
     updateLayout();
   }
 
+  function initProjectInteractions() {
+    var grid = document.getElementById('projects-grid');
+    if (!grid) return;
+
+    var cards = Array.prototype.slice.call(grid.querySelectorAll('.project-card'));
+    var preview = document.getElementById('project-preview');
+    var previewTitle = document.getElementById('preview-title');
+    var previewFlow = document.getElementById('preview-flow');
+
+    var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+    if (!canHover) return;
+
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var targetX = 0;
+    var targetY = 0;
+    var currentX = 0;
+    var currentY = 0;
+    var isPreviewVisible = false;
+    var previewRafId = null;
+
+    function clampPreviewPosition(clientX, clientY) {
+      if (!preview) return { x: clientX + 18, y: clientY + 18 };
+      var rect = preview.getBoundingClientRect();
+      var width = rect.width || 280;
+      var height = rect.height || 56;
+      var pad = 12;
+      var nextX = clientX + 18;
+      var nextY = clientY + 18;
+
+      if (nextX + width + pad > window.innerWidth) {
+        nextX = Math.max(pad, clientX - width - 18);
+      }
+      if (nextY + height + pad > window.innerHeight) {
+        nextY = Math.max(pad, clientY - height - 18);
+      }
+      return { x: nextX, y: nextY };
+    }
+
+    function stepPreview() {
+      if (!preview || !isPreviewVisible) {
+        previewRafId = null;
+        return;
+      }
+
+      if (reduceMotion) {
+        currentX = targetX;
+        currentY = targetY;
+      } else {
+        currentX += (targetX - currentX) * 0.18;
+        currentY += (targetY - currentY) * 0.18;
+      }
+
+      preview.style.setProperty('--px', currentX.toFixed(1) + 'px');
+      preview.style.setProperty('--py', currentY.toFixed(1) + 'px');
+
+      if (!reduceMotion && (Math.abs(targetX - currentX) > 0.25 || Math.abs(targetY - currentY) > 0.25)) {
+        previewRafId = window.requestAnimationFrame(stepPreview);
+      } else {
+        previewRafId = null;
+      }
+    }
+
+    function ensurePreviewLoop() {
+      if (!previewRafId && isPreviewVisible) {
+        previewRafId = window.requestAnimationFrame(stepPreview);
+      }
+    }
+
+    grid.addEventListener('pointermove', function (event) {
+      if (event.pointerType === 'touch') return;
+      grid.classList.add('is-tracking');
+
+      cards.forEach(function (card) {
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', (event.clientX - rect.left).toFixed(1) + 'px');
+        card.style.setProperty('--mouse-y', (event.clientY - rect.top).toFixed(1) + 'px');
+      });
+
+      if (isPreviewVisible) {
+        var pos = clampPreviewPosition(event.clientX, event.clientY);
+        targetX = pos.x;
+        targetY = pos.y;
+        ensurePreviewLoop();
+      }
+    });
+
+    grid.addEventListener('pointerleave', function () {
+      grid.classList.remove('is-tracking');
+      isPreviewVisible = false;
+      if (preview) {
+        preview.classList.remove('is-visible');
+      }
+      cards.forEach(function (card) {
+        card.classList.remove('is-animating');
+        card.style.removeProperty('--mouse-x');
+        card.style.removeProperty('--mouse-y');
+      });
+    });
+
+    cards.forEach(function (card) {
+      card.addEventListener('mouseenter', function (event) {
+        card.classList.remove('is-animating');
+        void card.offsetWidth;
+        card.classList.add('is-animating');
+
+        if (preview && previewTitle && previewFlow && !reduceMotion) {
+          previewTitle.textContent = card.getAttribute('data-preview-title') || '';
+          previewFlow.textContent = card.getAttribute('data-preview-flow') || '';
+          var pos = clampPreviewPosition(event.clientX, event.clientY);
+          targetX = pos.x;
+          targetY = pos.y;
+          if (!isPreviewVisible) {
+            currentX = pos.x;
+            currentY = pos.y;
+            preview.style.setProperty('--px', currentX.toFixed(1) + 'px');
+            preview.style.setProperty('--py', currentY.toFixed(1) + 'px');
+          }
+          isPreviewVisible = true;
+          preview.classList.add('is-visible');
+          ensurePreviewLoop();
+        }
+      });
+
+      card.addEventListener('mouseleave', function () {
+        card.classList.remove('is-animating');
+        if (preview) {
+          isPreviewVisible = false;
+          preview.classList.remove('is-visible');
+        }
+      });
+
+      card.addEventListener('focusin', function () {
+        card.classList.remove('is-animating');
+        void card.offsetWidth;
+        card.classList.add('is-animating');
+      });
+
+      card.addEventListener('focusout', function (event) {
+        if (!card.contains(event.relatedTarget)) {
+          card.classList.remove('is-animating');
+        }
+      });
+    });
+  }
+
   initTheme();
   initScrollSlider();
+  initProjectInteractions();
 })();

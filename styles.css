@@ -22,6 +22,18 @@
   --btn-primary-hover: #ffffff;
   --header-bg: rgba(10, 10, 11, 0.84);
   --focus-ring: #10b981;
+  --spotlight-border: rgba(52, 211, 153, 0.65);
+  --spotlight-surface: rgba(16, 185, 129, 0.075);
+  --stage-bg: #0e0e11;
+  --stage-border: #2a2a30;
+  --preview-bg: rgba(18, 18, 21, 0.94);
+  --preview-shadow: 0 18px 38px rgba(0, 0, 0, 0.48);
+  --badge-bg: rgba(16, 185, 129, 0.16);
+  --badge-text: #34d399;
+  --badge-border: rgba(52, 211, 153, 0.35);
+  --seat-avail: #27272d;
+  --seat-avail-border: #3a3a44;
+  --seat-locked: #10b981;
 
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
@@ -53,6 +65,18 @@
   --btn-primary-hover: #27272a;
   --header-bg: rgba(250, 250, 250, 0.86);
   --focus-ring: #059669;
+  --spotlight-border: rgba(5, 150, 105, 0.58);
+  --spotlight-surface: rgba(5, 150, 105, 0.065);
+  --stage-bg: #f4f4f6;
+  --stage-border: #d4d4d8;
+  --preview-bg: rgba(255, 255, 255, 0.95);
+  --preview-shadow: 0 16px 34px rgba(17, 17, 19, 0.12);
+  --badge-bg: rgba(5, 150, 105, 0.12);
+  --badge-text: #047857;
+  --badge-border: rgba(5, 150, 105, 0.32);
+  --seat-avail: #e4e4e7;
+  --seat-avail-border: #cbd5e1;
+  --seat-locked: #059669;
 }
 
 /* ==========================================================================
@@ -599,11 +623,61 @@ button {
 }
 
 .project-card {
+  position: relative;
+  overflow: hidden;
   display: flex;
   flex-direction: column;
   gap: 14px;
   height: 100%;
   min-width: 0;
+  --mouse-x: -999px;
+  --mouse-y: -999px;
+}
+
+.project-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.project-card::before,
+.project-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.project-card::before {
+  z-index: 2;
+  padding: 1px;
+  background: radial-gradient(
+    260px circle at var(--mouse-x) var(--mouse-y),
+    var(--spotlight-border),
+    transparent 68%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+
+.project-card::after {
+  z-index: 0;
+  background: radial-gradient(
+    240px circle at var(--mouse-x) var(--mouse-y),
+    var(--spotlight-surface),
+    transparent 70%
+  );
+}
+
+.projects-grid.is-tracking .project-card::before {
+  opacity: 1;
+}
+
+.project-card:hover::after {
+  opacity: 1;
 }
 
 .project-card:hover {
@@ -697,6 +771,491 @@ button {
   border: 1px solid var(--tag-border);
   border-radius: var(--radius-pill);
   padding: 5px 10px;
+}
+
+/* ==========================================================================
+   Project Card Hover Micro-Stages & Floating Preview
+   ========================================================================== */
+
+.card-footer-stage {
+  position: relative;
+  margin-top: auto;
+  min-height: 58px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.card-footer-stage .tag-list {
+  margin-top: 0;
+  width: 100%;
+  transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.micro-stage {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 11px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--stage-border);
+  background: var(--stage-bg);
+  opacity: 0;
+  transform: translateY(4px);
+  pointer-events: none;
+  overflow: hidden;
+  transition: opacity 180ms ease, transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.project-card.is-animating .card-footer-stage .tag-list {
+  opacity: 0;
+  transform: translateY(-4px);
+  pointer-events: none;
+}
+
+.project-card.is-animating .micro-stage {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 1. URL Shortener: Long URL collapse -> .../fkF8LK + 301 Redirect bounce */
+.micro-shortener {
+  gap: 8px;
+}
+
+.url-collapse-pill {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  flex: 1;
+  font-size: 11px;
+  line-height: 1.2;
+  color: var(--text-muted);
+  overflow: hidden;
+}
+
+.url-long {
+  display: inline-block;
+  max-width: 240px;
+  white-space: nowrap;
+  overflow: hidden;
+  opacity: 1;
+}
+
+.url-short {
+  flex-shrink: 0;
+  color: var(--text);
+  font-weight: 500;
+}
+
+.badge-301 {
+  flex-shrink: 0;
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1;
+  padding: 5px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  border: 1px solid var(--badge-border);
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.project-card.is-animating .url-long {
+  animation: url-collapse 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.project-card.is-animating .badge-301 {
+  animation: badge-bounce 480ms cubic-bezier(0.34, 1.65, 0.64, 1) 560ms forwards;
+}
+
+@keyframes url-collapse {
+  0%,
+  20% {
+    max-width: 240px;
+    opacity: 1;
+  }
+  100% {
+    max-width: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes badge-bounce {
+  0% {
+    opacity: 0;
+    transform: scale(0.55);
+  }
+  68% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* 2. CallGate: Android status pill slide up + shield pulse + flip to Blocked */
+.android-pill {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  transform: translateY(10px);
+  opacity: 0;
+}
+
+.project-card.is-animating .android-pill {
+  animation: android-slide-up 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.shield-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  flex-shrink: 0;
+}
+
+.shield-wrap::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  border: 1.5px solid var(--accent);
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+.project-card.is-animating .shield-wrap::after {
+  animation: shield-pulse 640ms ease-out 360ms forwards;
+}
+
+.call-flip {
+  position: relative;
+  height: 18px;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11.5px;
+  line-height: 18px;
+}
+
+.call-number,
+.call-status {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.call-number {
+  color: var(--text);
+}
+
+.call-status {
+  color: var(--badge-text);
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.project-card.is-animating .call-number {
+  animation: flip-out 360ms cubic-bezier(0.22, 1, 0.36, 1) 520ms forwards;
+}
+
+.project-card.is-animating .call-status {
+  animation: flip-in 380ms cubic-bezier(0.34, 1.45, 0.64, 1) 540ms forwards;
+}
+
+@keyframes android-slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shield-pulse {
+  0% {
+    opacity: 0.9;
+    transform: scale(0.8);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.65);
+  }
+}
+
+@keyframes flip-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes flip-in {
+  from {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 3. System Design & LLD: 4x2 Seat Grid + Split Bar */
+.micro-systems {
+  gap: 12px;
+}
+
+.seat-cluster {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.seat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 10px);
+  gap: 3px;
+}
+
+.seat {
+  width: 10px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--seat-avail);
+  border: 1px solid var(--seat-avail-border);
+}
+
+.project-card.is-animating .seat-target-1 {
+  animation: seat-lock 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 240ms forwards;
+}
+
+.project-card.is-animating .seat-target-2 {
+  animation: seat-lock 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 420ms forwards;
+}
+
+.seat-state {
+  position: relative;
+  width: 58px;
+  height: 15px;
+  font-size: 10.5px;
+  line-height: 15px;
+  overflow: hidden;
+}
+
+.seat-state-avail,
+.seat-state-locked {
+  position: absolute;
+  left: 0;
+  top: 0;
+  white-space: nowrap;
+}
+
+.seat-state-avail {
+  color: var(--text-muted);
+}
+
+.seat-state-locked {
+  color: var(--badge-text);
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(100%);
+}
+
+.project-card.is-animating .seat-state-avail {
+  animation: flip-out 280ms ease 440ms forwards;
+}
+
+.project-card.is-animating .seat-state-locked {
+  animation: flip-in 320ms cubic-bezier(0.34, 1.45, 0.64, 1) 460ms forwards;
+}
+
+.split-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  flex: 1;
+}
+
+.split-label {
+  font-size: 10.5px;
+  line-height: 1.1;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.split-bar {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3px;
+  height: 5px;
+}
+
+.split-seg {
+  border-radius: 2px;
+  background: var(--accent);
+  transform-origin: left center;
+  transform: scaleX(0);
+}
+
+.project-card.is-animating .split-seg-1 {
+  animation: seg-fill 280ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
+}
+
+.project-card.is-animating .split-seg-2 {
+  animation: seg-fill 280ms cubic-bezier(0.22, 1, 0.36, 1) 330ms forwards;
+}
+
+.project-card.is-animating .split-seg-3 {
+  animation: seg-fill 280ms cubic-bezier(0.22, 1, 0.36, 1) 460ms forwards;
+}
+
+@keyframes seat-lock {
+  0% {
+    background: var(--seat-avail);
+    border-color: var(--seat-avail-border);
+    transform: scale(1);
+  }
+  55% {
+    transform: scale(1.22);
+  }
+  100% {
+    background: var(--seat-locked);
+    border-color: var(--badge-border);
+    transform: scale(1);
+  }
+}
+
+@keyframes seg-fill {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Floating Cursor-Following Architecture Preview Card */
+.project-preview {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 60;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: max-content;
+  max-width: min(460px, calc(100vw - 24px));
+  padding: 10px 13px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-hover);
+  background: var(--preview-bg);
+  box-shadow: var(--preview-shadow);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  opacity: 0;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(-1.5deg) scale(0.95);
+  transition: opacity 150ms ease;
+  will-change: transform, opacity;
+}
+
+.project-preview.is-visible {
+  opacity: 1;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0) rotate(-1.5deg) scale(1);
+}
+
+.preview-title {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--accent-text);
+  line-height: 1.2;
+}
+
+.preview-flow {
+  font-size: 11.5px;
+  color: var(--text);
+  line-height: 1.35;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .project-preview,
+  .micro-stage {
+    display: none !important;
+  }
+
+  .projects-grid.is-tracking .project-card::before,
+  .project-card:hover::after {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-preview {
+    display: none !important;
+  }
+
+  .project-card.is-animating .url-long {
+    max-width: 0;
+    opacity: 0;
+  }
+
+  .project-card.is-animating .badge-301 {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .project-card.is-animating .android-pill {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .project-card.is-animating .call-number,
+  .project-card.is-animating .seat-state-avail {
+    opacity: 0;
+  }
+
+  .project-card.is-animating .call-status,
+  .project-card.is-animating .seat-state-locked {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .project-card.is-animating .seat-target {
+    background: var(--seat-locked);
+    border-color: var(--badge-border);
+  }
+
+  .project-card.is-animating .split-seg {
+    transform: scaleX(1);
+  }
 }
 
 /* ==========================================================================
