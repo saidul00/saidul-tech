@@ -217,6 +217,84 @@
     updateLayout();
   }
 
+  function initProjectAnimations() {
+    var cards = Array.prototype.slice.call(document.querySelectorAll('.project-card'));
+    if (!cards.length) return;
+
+    var canHover = window.matchMedia && window.matchMedia('(hover: hover)').matches;
+    var hasScrolled = (window.scrollY || window.pageYOffset || 0) > 8;
+    var visibleSet = new Set();
+
+    function playCard(card) {
+      card.classList.remove('is-playing');
+      void card.offsetWidth;
+      card.classList.add('is-playing');
+    }
+
+    function resetCard(card) {
+      card.classList.remove('is-playing');
+    }
+
+    if (canHover) {
+      cards.forEach(function (card) {
+        card.addEventListener('mouseenter', function () {
+          playCard(card);
+        });
+        card.addEventListener('mouseleave', function () {
+          resetCard(card);
+        });
+        card.addEventListener('focusin', function () {
+          playCard(card);
+        });
+        card.addEventListener('focusout', function (event) {
+          if (!card.contains(event.relatedTarget)) {
+            resetCard(card);
+          }
+        });
+      });
+    }
+
+    if ('IntersectionObserver' in window) {
+      var observer = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            var card = entry.target;
+            if (entry.isIntersecting) {
+              visibleSet.add(card);
+              if (hasScrolled) {
+                playCard(card);
+              }
+            } else {
+              visibleSet.delete(card);
+              resetCard(card);
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+
+      cards.forEach(function (card) {
+        observer.observe(card);
+      });
+    }
+
+    function onFirstScroll() {
+      if ((window.scrollY || window.pageYOffset || 0) <= 4) return;
+      hasScrolled = true;
+      visibleSet.forEach(function (card) {
+        if (!card.classList.contains('is-playing')) {
+          playCard(card);
+        }
+      });
+      window.removeEventListener('scroll', onFirstScroll);
+    }
+
+    if (!hasScrolled) {
+      window.addEventListener('scroll', onFirstScroll, { passive: true });
+    }
+  }
+
   initTheme();
   initScrollSlider();
+  initProjectAnimations();
 })();

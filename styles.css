@@ -706,7 +706,7 @@ button {
 }
 
 /* ==========================================================================
-   Project Card Looping Micro-Animations
+   Project Card Micro-Animations (Triggered on Hover or Scroll)
    ========================================================================== */
 
 .card-footer-stage {
@@ -751,7 +751,6 @@ button {
   white-space: nowrap;
   overflow: hidden;
   opacity: 1;
-  animation: url-collapse 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .url-short {
@@ -772,55 +771,53 @@ button {
   border: 1px solid var(--badge-border);
   opacity: 0;
   transform: scale(0.6);
-  animation: badge-bounce 4s cubic-bezier(0.34, 1.55, 0.64, 1) infinite;
+}
+
+.project-card.is-playing .url-long {
+  animation: url-collapse 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.project-card.is-playing .badge-301 {
+  animation: badge-bounce 460ms cubic-bezier(0.34, 1.65, 0.64, 1) 520ms forwards;
 }
 
 @keyframes url-collapse {
   0%,
-  12% {
+  16% {
     max-width: 240px;
     opacity: 1;
-  }
-  34%,
-  88% {
-    max-width: 0;
-    opacity: 0;
   }
   100% {
-    max-width: 240px;
-    opacity: 1;
+    max-width: 0;
+    opacity: 0;
   }
 }
 
 @keyframes badge-bounce {
-  0%,
-  24% {
+  0% {
     opacity: 0;
     transform: scale(0.55);
   }
-  38% {
+  68% {
     opacity: 1;
-    transform: scale(1.1);
+    transform: scale(1.12);
   }
-  46%,
-  86% {
+  100% {
     opacity: 1;
     transform: scale(1);
   }
-  96%,
-  100% {
-    opacity: 0;
-    transform: scale(0.6);
-  }
 }
 
-/* 2. CallGate: Android status pill slide up + shield pulse + flip to Blocked */
+/* 2. CallGate: Android status pill + shield pulse + flip to Blocked */
 .android-pill {
   display: flex;
   align-items: center;
   gap: 9px;
   width: 100%;
-  animation: android-slide-up 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+.project-card.is-playing .android-pill {
+  animation: android-slide-up 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .shield-wrap {
@@ -844,7 +841,10 @@ button {
   border: 1.5px solid var(--accent);
   opacity: 0;
   transform: scale(0.75);
-  animation: shield-pulse 4s ease-out infinite;
+}
+
+.project-card.is-playing .shield-wrap::after {
+  animation: shield-pulse 640ms ease-out 340ms forwards;
 }
 
 .call-flip {
@@ -870,7 +870,6 @@ button {
 
 .call-number {
   color: var(--text);
-  animation: flip-out 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .call-status {
@@ -878,36 +877,32 @@ button {
   font-weight: 500;
   opacity: 0;
   transform: translateY(100%);
-  animation: flip-in 4s cubic-bezier(0.34, 1.45, 0.64, 1) infinite;
+}
+
+.project-card.is-playing .call-number {
+  animation: flip-out 340ms cubic-bezier(0.22, 1, 0.36, 1) 480ms forwards;
+}
+
+.project-card.is-playing .call-status {
+  animation: flip-in 360ms cubic-bezier(0.34, 1.45, 0.64, 1) 500ms forwards;
 }
 
 @keyframes android-slide-up {
-  0% {
-    opacity: 0;
-    transform: translateY(8px);
+  from {
+    opacity: 0.5;
+    transform: translateY(6px);
   }
-  10%,
-  90% {
+  to {
     opacity: 1;
     transform: translateY(0);
-  }
-  100% {
-    opacity: 0;
-    transform: translateY(8px);
   }
 }
 
 @keyframes shield-pulse {
-  0%,
-  20% {
-    opacity: 0;
+  0% {
+    opacity: 0.9;
     transform: scale(0.8);
   }
-  26% {
-    opacity: 0.9;
-    transform: scale(0.85);
-  }
-  44%,
   100% {
     opacity: 0;
     transform: scale(1.65);
@@ -915,38 +910,24 @@ button {
 }
 
 @keyframes flip-out {
-  0%,
-  26% {
+  from {
     opacity: 1;
     transform: translateY(0);
   }
-  38%,
-  88% {
+  to {
     opacity: 0;
     transform: translateY(-100%);
-  }
-  98%,
-  100% {
-    opacity: 1;
-    transform: translateY(0);
   }
 }
 
 @keyframes flip-in {
-  0%,
-  26% {
+  from {
     opacity: 0;
     transform: translateY(100%);
   }
-  38%,
-  88% {
+  to {
     opacity: 1;
     transform: translateY(0);
-  }
-  98%,
-  100% {
-    opacity: 0;
-    transform: translateY(100%);
   }
 }
 
@@ -976,12 +957,12 @@ button {
   border: 1px solid var(--seat-avail-border);
 }
 
-.seat-target-1 {
-  animation: seat-lock-1 4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+.project-card.is-playing .seat-target-1 {
+  animation: seat-lock 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 240ms forwards;
 }
 
-.seat-target-2 {
-  animation: seat-lock-2 4s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+.project-card.is-playing .seat-target-2 {
+  animation: seat-lock 320ms cubic-bezier(0.34, 1.56, 0.64, 1) 420ms forwards;
 }
 
 .seat-state {
@@ -1003,7 +984,6 @@ button {
 
 .seat-state-avail {
   color: var(--text-muted);
-  animation: flip-out 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
 .seat-state-locked {
@@ -1011,7 +991,14 @@ button {
   font-weight: 500;
   opacity: 0;
   transform: translateY(100%);
-  animation: flip-in 4s cubic-bezier(0.34, 1.45, 0.64, 1) infinite;
+}
+
+.project-card.is-playing .seat-state-avail {
+  animation: flip-out 280ms ease 440ms forwards;
+}
+
+.project-card.is-playing .seat-state-locked {
+  animation: flip-in 320ms cubic-bezier(0.34, 1.45, 0.64, 1) 460ms forwards;
 }
 
 .tx-widget {
@@ -1046,105 +1033,70 @@ button {
   background: var(--accent);
   transform-origin: left center;
   transform: scaleX(0);
-  animation: tx-progress 4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
 }
 
-@keyframes seat-lock-1 {
-  0%,
-  14% {
-    background: var(--seat-avail);
-    border-color: var(--seat-avail-border);
-    transform: scale(1);
-  }
-  20% {
-    transform: scale(1.22);
-  }
-  26%,
-  88% {
-    background: var(--seat-locked);
-    border-color: var(--badge-border);
-    transform: scale(1);
-  }
-  98%,
-  100% {
-    background: var(--seat-avail);
-    border-color: var(--seat-avail-border);
-    transform: scale(1);
-  }
+.project-card.is-playing .tx-fill {
+  animation: tx-progress 620ms cubic-bezier(0.22, 1, 0.36, 1) 200ms forwards;
 }
 
-@keyframes seat-lock-2 {
-  0%,
-  22% {
+@keyframes seat-lock {
+  0% {
     background: var(--seat-avail);
     border-color: var(--seat-avail-border);
     transform: scale(1);
   }
-  28% {
+  55% {
     transform: scale(1.22);
   }
-  34%,
-  88% {
+  100% {
     background: var(--seat-locked);
     border-color: var(--badge-border);
-    transform: scale(1);
-  }
-  98%,
-  100% {
-    background: var(--seat-avail);
-    border-color: var(--seat-avail-border);
     transform: scale(1);
   }
 }
 
 @keyframes tx-progress {
-  0%,
-  14% {
+  from {
     transform: scaleX(0);
   }
-  38%,
-  88% {
+  to {
     transform: scaleX(1);
-  }
-  98%,
-  100% {
-    transform: scaleX(0);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .url-long {
+  .project-card.is-playing .url-long {
     max-width: 0;
     opacity: 0;
   }
 
-  .badge-301 {
+  .project-card.is-playing .badge-301 {
     opacity: 1;
     transform: scale(1);
   }
 
-  .android-pill {
+  .project-card.is-playing .android-pill {
     opacity: 1;
     transform: translateY(0);
   }
 
-  .call-number,
-  .seat-state-avail {
+  .project-card.is-playing .call-number,
+  .project-card.is-playing .seat-state-avail {
     opacity: 0;
   }
 
-  .call-status,
-  .seat-state-locked {
+  .project-card.is-playing .call-status,
+  .project-card.is-playing .seat-state-locked {
     opacity: 1;
     transform: translateY(0);
   }
 
-  .seat-target {
+  .project-card.is-playing .seat-target {
     background: var(--seat-locked);
     border-color: var(--badge-border);
   }
 
-  .tx-fill {
+  .project-card.is-playing .tx-fill {
     transform: scaleX(1);
   }
 }
